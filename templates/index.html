@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolyCompile | Multi-Language Compiler</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css', v=4) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/visualizer.css', v=1) }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="brand">
+            <div class="brand-icon">🧸</div>
+            <span>Poly<span class="brand-highlight">Compile</span></span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#compiler">Compiler</a>
+            <a href="#languages">Languages</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#results">Results</a>
+        </div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            Online Compiler
+        </div>
+
+        <!-- DARK / LIGHT MODE -->
+        <button id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                title="Switch theme">
+            🌙
+        </button>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                ✦ YOUR MULTI-LANGUAGE CODING SPACE
+            </div>
+
+            <h1>
+                Code. Compile.<br>
+                <span>Explore.</span>
+            </h1>
+
+            <p>
+                Welcome to PolyCompile — an interactive compiler
+                environment where you can explore programming
+                languages and understand how code works internally.
+            </p>
+
+            <a href="#compiler" class="hero-button">
+                Start Coding <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="hero-decoration">
+            <div class="hero-circle"></div>
+            <div class="floating-card card-one">&lt;/&gt;</div>
+            <div class="floating-card card-two">{ }</div>
+            <div class="floating-card card-three">✦</div>
+        </div>
+    </section>
+
+
+    <!-- LANGUAGES -->
+    <section class="languages-section" id="languages">
+
+        <div class="section-heading">
+            <span class="section-label">SUPPORTED LANGUAGES</span>
+            <h2>Choose Your Language</h2>
+            <p>Select a programming language to start your compilation journey.</p>
+        </div>
+
+        <div class="language-grid">
+
+            <div class="language-card" data-language="python">
+                <div class="language-icon python-icon">Py</div>
+                <h3>Python</h3>
+                <p>Simple & Powerful</p>
+            </div>
+
+            <div class="language-card" data-language="c">
+                <div class="language-icon c-icon">C</div>
+                <h3>C</h3>
+                <p>Procedural Language</p>
+            </div>
+
+            <div class="language-card" data-language="cpp">
+                <div class="language-icon cpp-icon">C++</div>
+                <h3>C++</h3>
+                <p>Object Oriented</p>
+            </div>
+
+            <div class="language-card" data-language="java">
+                <div class="language-icon java-icon">☕</div>
+                <h3>Java</h3>
+                <p>Platform Independent</p>
+            </div>
+
+            <div class="language-card" data-language="javascript">
+                <div class="language-icon js-icon">JS</div>
+                <h3>JavaScript</h3>
+                <p>Web Programming</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- COMPILER -->
+    <section class="compiler-section" id="compiler">
+
+        <div class="compiler-heading">
+            <div>
+                <span class="section-label">INTERACTIVE WORKSPACE</span>
+                <h2>Online Compiler</h2>
+                <p>Write your code and explore its compilation stages.</p>
+            </div>
+
+            <div class="editor-badge">
+                <span class="status-dot"></span>
+                Compiler Ready
+            </div>
+        </div>
+
+
+        <div class="compiler-workspace">
+
+            <!-- EDITOR -->
+            <div class="editor-panel">
+
+                <div class="panel-topbar">
+                    <div class="panel-title">
+                        <span class="panel-symbol">⌘</span>
+                        Code Editor
+                    </div>
+
+                    <span class="file-name">python.code</span>
+                </div>
+
+                <div class="editor-controls">
+                    <div>
+                        <label for="language">SELECT LANGUAGE</label>
+
+                        <select id="language">
+                            <option value="python">Python</option>
+                            <option value="c">C</option>
+                            <option value="cpp">C++</option>
+                            <option value="java">Java</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+                    </div>
+
+                    <span class="editor-mode">● Code Mode</span>
+                </div>
+
+                <div class="code-area">
+                    <div class="line-numbers">1</div>
+
+                    <textarea
+                        id="codeEditor"
+                        spellcheck="false"
+                        placeholder="Write your code here..."
+                    ></textarea>
+                </div>
+
+                <div class="editor-footer">
+
+                    <div class="editor-actions">
+                        <select id="exampleKind" class="example-kind" title="Choose which sample program to load">
+                            <option value="valid">Valid program</option>
+                            <option value="optimize">Optimization demo</option>
+                            <option value="syntax">Syntax error demo</option>
+                            <option value="lexical">Lexical error demo</option>
+                            <option value="semantic">Semantic error demo</option>
+                        </select>
+                        <button id="exampleButton"
+                                class="secondary-button"
+                                type="button">
+                            Load Example
+                        </button>
+
+                        <button id="clearButton"
+                                class="secondary-button"
+                                type="button">
+                            Clear
+                        </button>
+                    </div>
+
+                    <div class="editor-actions">
+                        <button id="compileButton"
+                                class="compile-button"
+                                type="button">
+                            <span>⌘</span> Analyze Stages
+                        </button>
+
+                        <button id="runCodeButton"
+                                class="compile-button run-button"
+                                type="button">
+                            <span>▶</span> Run Program
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="status-message" id="status">
+                    Ready to compile your code.
+                </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+            <div class="output-panel" id="results">
+
+                <div class="panel-topbar">
+                    <div class="panel-title">
+                        <span class="output-symbol">⌘</span>
+                        Compilation Results
+                    </div>
+
+                    <span class="result-label">OUTPUT</span>
+                </div>
+
+                <div class="output-content">
+
+                    <!-- COMPILE STATUS: where the compiler stopped (filled by visualizer.js) -->
+                    <div id="stageStrip" class="stage-strip" hidden></div>
+                    <div id="errorBanner" class="error-banner" hidden></div>
+
+                    <!-- REAL EXECUTION -->
+                    <div class="result-card execution-card">
+                        <div class="result-heading">
+                            <span class="result-number">▶</span>
+                            <h3>Real Program Execution</h3>
+                        </div>
+
+                        <p class="feature-note">
+                            Runs your source with the selected language's
+                            installed runtime/compiler. Enter optional stdin below.
+                        </p>
+
+                        <textarea
+                            id="programInput"
+                            class="program-input"
+                            rows="3"
+                            placeholder="Optional program input (stdin)"
+                        ></textarea>
+
+                        <pre id="executionOutput">Run your program to see stdout, compiler diagnostics, and runtime errors.</pre>
+
+                        <p id="runtimeStatus" class="feature-note">
+                            Checking installed language runtimes…
+                        </p>
+                    </div>
+
+
+                    <!-- SUMMARY -->
+                    <div class="result-summary" id="resultSummary">
+                        <div>
+                            <strong id="summaryTokens">—</strong>
+                            <span>Tokens</span>
+                        </div>
+
+                        <div>
+                            <strong id="summaryStatements">—</strong>
+                            <span>Statements</span>
+                        </div>
+
+                        <div>
+                            <strong id="summarySymbols">—</strong>
+                            <span>Symbols</span>
+                        </div>
+
+                        <div>
+                            <strong id="summaryInstructions">—</strong>
+                            <span>Optimized instructions</span>
+                        </div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button id="downloadReportButton"
+                                class="secondary-button"
+                                type="button">
+                            Download Compilation Report
+                        </button>
+                    </div>
+
+
+                    <!-- TOKENS -->
+                    <div class="result-card">
+                        <div class="result-heading">
+                            <span class="result-number">01</span>
+                            <span class="result-icon" aria-hidden="true">⌨</span>
+                            <h3>Lexical Analysis — Tokens</h3>
+                        </div>
+
+                        <p class="stage-sub">The source text is split into tokens — keywords, names, numbers and symbols.</p>
+
+                        <pre id="tokensOutput">Tokens will appear here...</pre>
+                        <div id="tokenTableOutput" class="data-table-wrap"></div>
+                    </div>
+
+
+                    <!-- AST -->
+                    <div class="result-card ast-result-card">
+
+                        <div class="result-heading">
+                            <span class="result-number">02</span>
+                            <span class="result-icon" aria-hidden="true">🌳</span>
+                            <h3>Syntax Analysis — AST</h3>
+                        </div>
+
+                        <p class="stage-sub">Tokens are arranged into a tree that shows the grammatical structure.</p>
+
+                        <pre id="astOutput">AST will appear here...</pre>
+
+                        <div class="ast-visual-container">
+
+                            <div class="ast-visual-heading">
+                                <h4>Visual AST Tree</h4>
+                                <span class="ast-visual-tag">TREE VIEW</span>
+                            </div>
+
+                            <p class="ast-description">
+                                Explore the hierarchical structure of your program.
+                            </p>
+
+                            <!-- STEP-BY-STEP BUILD of the AST (parser order). Stops at the error node when the syntax is wrong. -->
+                            <div class="step-panel" id="astStepPanel" hidden>
+                                <div class="step-head">
+                                    <strong>▶ Watch the parser build the tree</strong>
+                                    <span id="astStepCount" class="step-count">0 / 0</span>
+                                </div>
+                                <div class="step-controls">
+                                    <button type="button" class="step-btn" id="astStepRestart" title="Back to the start">⏮</button>
+                                    <button type="button" class="step-btn" id="astStepBack" title="Previous node">◀ Back</button>
+                                    <button type="button" class="step-btn step-play" id="astStepPlay">▶ Play</button>
+                                    <button type="button" class="step-btn" id="astStepNext" title="Next node">Next ▶</button>
+                                    <button type="button" class="step-btn" id="astStepEnd" title="Jump to the end">⏭</button>
+                                    <label class="step-speed">Speed
+                                        <select id="astStepSpeed">
+                                            <option value="900">Slow</option>
+                                            <option value="450" selected>Normal</option>
+                                            <option value="180">Fast</option>
+                                            <option value="50">Turbo</option>
+                                        </select>
+                                    </label>
+                                    <input type="range" id="astStepSlider" min="0" max="0" value="0" aria-label="AST build progress">
+                                </div>
+                                <div id="astStepInfo" class="step-info"></div>
+                                <details class="step-source" open>
+                                    <summary>Source code — green = parsed, yellow = being parsed now, red = error</summary>
+                                    <div id="astSourcePane" class="src-pane"></div>
+                                </details>
+                            </div>
+
+                            <div class="ast-toolbar">
+                                <button type="button"
+                                        class="secondary-button"
+                                        id="astExpandAll">
+                                    Expand all
+                                </button>
+
+                                <button type="button"
+                                        class="secondary-button"
+                                        id="astCollapseAll">
+                                    Collapse all
+                                </button>
+
+                                <span class="ast-toolbar-sep"></span>
+
+                                <button type="button" class="secondary-button" id="astZoomOut" title="Zoom out">−</button>
+                                <span id="astZoomLevel" class="ast-zoom-level">100%</span>
+                                <button type="button" class="secondary-button" id="astZoomIn" title="Zoom in">+</button>
+                                <button type="button" class="secondary-button" id="astFit" title="Fit tree to width">Fit</button>
+                                <button type="button" class="secondary-button" id="astFullscreen" title="Open tree full screen">⛶ Fullscreen</button>
+
+                                <span id="astNodeCount" class="ast-visual-tag">
+                                    0 NODES
+                                </span>
+                            </div>
+
+                            <div class="ast-legend" aria-label="Node legend">
+                                <span><i data-cat="decl">ƒ</i>Declaration</span>
+                                <span><i data-cat="control">⑂</i>Control flow</span>
+                                <span><i data-cat="assign">=</i>Assignment</span>
+                                <span><i data-cat="call">()</i>Call</span>
+                                <span><i data-cat="operator">⊕</i>Operator</span>
+                                <span><i data-cat="name">x</i>Name</span>
+                                <span><i data-cat="literal">#</i>Literal</span>
+                                <span><i data-cat="group">▤</i>Group</span>
+                                <span><i data-cat="error">✖</i>Error</span>
+                            </div>
+
+                            <div id="astNodeDetails" class="ast-node-details">
+                                Select a node to inspect its type and source location.
+                            </div>
+
+                            <div id="astTree" class="ast-tree">
+                                <p class="ast-placeholder">
+                                    Compile your code to visualize its AST.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- SYMBOL TABLE -->
+                    <div class="result-card">
+                        <div class="result-heading">
+                            <span class="result-number">03</span>
+                            <span class="result-icon" aria-hidden="true">✓</span>
+                            <h3>Semantic Analysis — Symbol Table</h3>
+                        </div>
+
+                        <p class="stage-sub">Names are collected into a symbol table and checked for scope and consistency.</p>
+
+                        <pre id="symbolOutput">Symbol table will appear here...</pre>
+                        <div id="symbolTableOutput" class="data-table-wrap"></div>
+                    </div>
+
+
+                    <!-- TAC -->
+                    <div class="result-card">
+                        <div class="result-heading">
+                            <span class="result-number">04</span>
+                            <span class="result-icon" aria-hidden="true">⌘</span>
+                            <h3>Intermediate Code — TAC</h3>
+                        </div>
+
+                        <p class="stage-sub">The tree is flattened into simple three-address instructions.</p>
+
+                        <pre id="tacOutput">Intermediate code will appear here...</pre>
+                    </div>
+
+
+                    <!-- OPTIMIZED TAC -->
+                    <div class="result-card optimized-card">
+                        <div class="result-heading">
+                            <span class="result-number">05</span>
+                            <span class="result-icon" aria-hidden="true">✧</span>
+                            <h3>Optimized Intermediate Code</h3>
+                            <span class="optimized-tag">OPTIMIZED</span>
+                        </div>
+
+                        <p class="stage-sub">Redundant work is removed from the intermediate code.</p>
+
+                        <pre id="optimizedOutput">Optimized code will appear here...</pre>
+                        <div id="optimizationReportOutput" class="optimization-report"></div>
+
+                        <!-- BEFORE / AFTER source view + replay (filled by visualizer.js) -->
+                        <div id="optimizationLab" class="opt-lab"></div>
+                    </div>
+
+
+                    <!-- TARGET CODE -->
+                    <div class="result-card target-code-card">
+                        <div class="result-heading">
+                            <span class="result-number">06</span>
+                            <span class="result-icon" aria-hidden="true">⚙</span>
+                            <h3>Target Code Generation</h3>
+                            <span class="optimized-tag">BACKEND STATUS</span>
+                        </div>
+
+                        <p class="stage-sub">The final stage turns optimized code into target instructions.</p>
+
+                        <p class="feature-note">
+                            Target instructions appear only when a supported
+                            backend can translate the intermediate code.
+                            This project currently does not emit native machine code.
+                        </p>
+
+                        <pre id="targetCodeOutput">Target instructions will appear here...</pre>
+                    </div>
+
+                    <!-- CROSS-LANGUAGE TRANSLATION -->
+                    <div class="result-card" id="crossLanguageCard">
+                        <div class="result-heading">
+                            <span class="result-number">↔</span>
+                            <h3>Cross-Language Translation</h3>
+                        </div>
+                        <p class="stage-sub">Translate the supported shared-language subset into all five language modes.</p>
+                        <div id="crossLanguageOutput" class="cross-language-grid">
+                            Compile code to see translations for Python, C, C++, Java and JavaScript.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- INTERACTIVE PIPELINE -->
+    <section class="pipeline-section" id="pipeline">
+
+        <div class="section-heading">
+            <span class="section-label">COMPILER ARCHITECTURE</span>
+            <h2>Compilation Pipeline</h2>
+
+            <p>
+                Explore how your source code passes through
+                different compiler stages.
+            </p>
+        </div>
+
+
+        <div class="pipeline-container">
+
+            <div class="pipeline-flow">
+
+                <button class="pipeline-stage" data-stage="0" type="button">
+                    <span class="pipeline-number">01</span>
+                    <span class="pipeline-icon">⌨</span>
+                    <strong>Lexical Analysis</strong>
+                    <small>Tokenization</small>
+                    <span class="stage-status">Waiting</span>
+                </button>
+
+                <div class="pipeline-arrow">→</div>
+
+                <button class="pipeline-stage" data-stage="1" type="button">
+                    <span class="pipeline-number">02</span>
+                    <span class="pipeline-icon">🌳</span>
+                    <strong>Syntax Analysis</strong>
+                    <small>AST Generation</small>
+                    <span class="stage-status">Waiting</span>
+                </button>
+
+                <div class="pipeline-arrow">→</div>
+
+                <button class="pipeline-stage" data-stage="2" type="button">
+                    <span class="pipeline-number">03</span>
+                    <span class="pipeline-icon">✓</span>
+                    <strong>Semantic Analysis</strong>
+                    <small>Symbol Checking</small>
+                    <span class="stage-status">Waiting</span>
+                </button>
+
+                <div class="pipeline-arrow">→</div>
+
+                <button class="pipeline-stage" data-stage="3" type="button">
+                    <span class="pipeline-number">04</span>
+                    <span class="pipeline-icon">⌘</span>
+                    <strong>Intermediate Code</strong>
+                    <small>TAC Generation</small>
+                    <span class="stage-status">Waiting</span>
+                </button>
+
+                <div class="pipeline-arrow">→</div>
+
+                <button class="pipeline-stage" data-stage="4" type="button">
+                    <span class="pipeline-number">05</span>
+                    <span class="pipeline-icon">✧</span>
+                    <strong>Optimization</strong>
+                    <small>Code Simplification</small>
+                    <span class="stage-status">Waiting</span>
+                </button>
+
+                <div class="pipeline-arrow">→</div>
+
+                <button class="pipeline-stage" data-stage="5" type="button">
+                    <span class="pipeline-number">06</span>
+                    <span class="pipeline-icon">⚙</span>
+                    <strong>Target Code</strong>
+                    <small>Instruction Generation</small>
+                    <span class="stage-status">Waiting</span>
+                </button>
+
+            </div>
+
+
+            <!-- SELECTED STAGE DETAILS -->
+            <div class="pipeline-details">
+
+                <div class="pipeline-detail-heading">
+
+                    <div>
+                        <span class="section-label">STAGE INSPECTOR</span>
+                        <h3 id="pipelineStageTitle">
+                            Select a Pipeline Stage
+                        </h3>
+                    </div>
+
+                    <span id="pipelineStageBadge" class="pipeline-waiting">
+                        WAITING
+                    </span>
+
+                </div>
+
+                <p id="pipelineStageDescription">
+                    Compile your code first, then select any stage
+                    to explore its actual output.
+                </p>
+
+                <div id="pipelineStageOutput" class="pipeline-stage-output">
+                    No stage output available yet.
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- COMPILER TEST BENCH -->
+    <section class="testbench-section" id="testbench">
+
+        <div class="section-heading">
+            <span class="section-label">QUALITY CHECK</span>
+            <h2>Compiler Test Bench</h2>
+            <p>Run built-in valid and invalid programs to verify compiler behavior.</p>
+        </div>
+
+        <div class="testbench-panel">
+
+            <div class="testbench-copy">
+                <h3>Automated Regression Tests</h3>
+                <p>
+                    Checks language-specific syntax acceptance and rejection
+                    across all five supported frontends.
+                </p>
+            </div>
+
+            <button id="runTestsButton"
+                    class="compile-button"
+                    type="button">
+                Run Test Bench
+            </button>
+
+            <div id="testBenchResults" class="testbench-results">
+                No tests have been run yet.
+            </div>
+
+        </div>
+
+        <div class="grammar-note">
+            <strong>Frontend scope:</strong>
+            Python uses CPython tokenization and AST parsing.
+            C and C++ programs within the built-in subset
+            (include, main, printf/cout, return 0, for/while/do-while loops)
+            are compiled by PolyCompile's own six-stage pipeline;
+            other C/C++ code, Java and JavaScript are validated by
+            their installed native compiler/interpreter frontends.
+            Native-language AST panels show a transparent source outline
+            rather than claiming a complete compiler AST.
+            The final IR, optimization and target-code panels are
+            educational visualizations, not native machine code.
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-brand">
+            <div class="footer-logo">⌘</div>
+            <span>PolyCompile</span>
+        </div>
+
+        <p>
+            Explore source code through lexical, syntax, semantic,
+            intermediate, optimization and educational target-code stages.
+        </p>
+
+        <span class="footer-copy">
+            Compiler Construction Project © 2026
+        </span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js', v=5) }}"></script>
+    <script src="{{ url_for('static', filename='js/visualizer.js', v=1) }}"></script>
+
+</body>
+</html>

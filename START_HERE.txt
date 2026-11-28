@@ -1,0 +1,60 @@
+POLYCOMPILER — START HERE
+
+1. Install Python 3.10 or newer.
+2. Open a terminal in this extracted project folder.
+3. Create an environment and install the web app dependency:
+
+   Windows:
+     py -m venv .venv
+     .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+     .\\.venv\\Scripts\\python.exe app.py
+
+   macOS / Linux:
+     python3 -m venv .venv
+     . .venv/bin/activate
+     python -m pip install -r requirements.txt
+     python app.py
+
+4. Open http://127.0.0.1:5000 in your browser.
+5. Select Python, C, C++, Java or JavaScript and load the example.
+6. Analyze Stages validates source and displays six educational stages.
+7. Run Program executes source with the selected local language toolchain.
+   Enter stdin in the input box before running if your program reads input.
+
+Optional runtime installations (must be available on PATH):
+- Python 3
+- GCC or Clang for C
+- G++ or Clang++ for C++
+- JDK (javac and java) for Java
+- Node.js for JavaScript
+
+IMPORTANT SECURITY NOTICE:
+The runner uses local subprocesses and resource/time/output limits, but is NOT
+an operating-system security sandbox. Arbitrary programs can access your host
+account and files. Only run code you trust. Do not expose this local app publicly.
+
+C / C++ WITH LOOPS:
+C (#include <stdio.h>, int main(), printf, return 0) and C++ (#include <iostream>,
+using namespace std, cout, return 0) are compiled by a built-in subset compiler with
+for / while / do-while loops, break and continue. All six stages are real for this
+subset. Unsupported constructs fall back to GCC/Clang automatically. See README.md.
+
+ANALYZER SCOPE:
+Python uses CPython's tokenizer and AST. C/C++ use Clang AST when available; Java uses
+the JDK Compiler Tree API helper; JavaScript uses the TypeScript Compiler API AST when
+available. These are language-specific ASTs, not one shared standards-complete grammar.
+Python optimization now demonstrates constant folding, constant propagation, and
+unused pure local assignment removal inside functions. Other languages show why
+optimization is skipped until executable TAC exists. Raw technical dumps are hidden
+under expandable details. No native machine code is emitted. See README.md.
+
+AST frontend prerequisites: install a JDK (java + javac), Clang/Clang++, and Node.js with the TypeScript compiler API (npm install -g typescript). GCC/G++ can still be used for C/C++ runtime compilation.
+
+
+CROSS-LANGUAGE TRANSLATION:
+After Analyze Stages, the Cross-Language Translation panel shows the supported shared
+subset translated into Python, C, C++, Java and JavaScript. It supports scalar variables,
+simple assignments, basic expressions and basic print statements. Other constructs are
+reported as unsupported/partial; this is an educational subset translator, not a
+full standards-compliant transpiler. Translation is displayed separately from the
+six compilation stages.
