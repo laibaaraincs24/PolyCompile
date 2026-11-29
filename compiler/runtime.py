@@ -1,35 +1,3 @@
-"""PolyCompile remote runtime using OnlineCompiler's isolated execution API."""
-from __future__ import annotations
-
-import json
-import os
-from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
-
-LANGUAGES = {"python", "c", "cpp", "java", "javascript"}
-COMPILERS = {
-    "python": "python-3.14",
-    "c": "gcc-15",
-    "cpp": "g++-15",
-    "java": "openjdk-25",
-    "javascript": "nodejs-24",
-}
-API_URL = "https://api.onlinecompiler.io/api/run-code-sync/"
-TIMEOUT_SECONDS = 12
-MAX_SOURCE_BYTES = 100 * 1024  # Provider limit: 100 KB
-MAX_INPUT_BYTES = 64 * 1024
-MAX_OUTPUT_CHARS = 40_000
-
-
-def _api_key() -> str | None:
-    """Read the key from the host environment, or the local project .env file."""
-    key = os.environ.get("ONLINECOMPILER_API_KEY", "").strip()
-    if key:
-        return key
-
-    # runtime.py is in <project>/compiler/, so .env is one directory above.
-    env_file = Path(__file__).resolve().parents[1] / ".env"
     if env_file.is_file():
         for line in env_file.read_text(encoding="utf-8").splitlines():
             line = line.strip()
@@ -94,3 +62,65 @@ def run_code(source: str, language: str, stdin: str = "") -> dict:
             "Content-Type": "application/json",
         },
         method="POST",
+    )
+
+    try:
+        with urlopen(request, timeout=40) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except HTTPError as error:
+        try:
+            details = json.loads(error.read().decode("utf-8"))
+            message = details.get("error") or details.get("message") or str(details)
+        except Exception:
+            message = "The code execution service returned an HTTP error."
+        if error.code == 401 or error.code == 403:
+            message = "OnlineCompiler authentication failed. Check the API key in your .env file."
+        elif error.code == 429:
+            message = "OnlineCompiler rate or usage limit reached. Please wait or check your API usage."
+        phase = "validation" if error.code == 400 else "setup"
+        return _failure(phase, message, http_status=error.code)
+    except (URLError, TimeoutError, OSError) as error:
+        return _failure("setup", f"Could not connect to OnlineCompiler: {error}")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return _failure("setup", "OnlineCompiler returned an unreadable response. Please try again.")
+
+    exit_code = result.get("exit_code")
+    success = result.get("status") == "success" and exit_code == 0
+    stdout = (result.get("output") or "")[:MAX_OUTPUT_CHARS]
+    stderr = (result.get("error") or "")[:MAX_OUTPUT_CHARS]
+    timed_out = exit_code == 124
+
+    if timed_out and not stderr:
+        stderr = f"Execution stopped: time limit ({TIMEOUT_SECONDS}s) exceeded."
+
+    return {
+        "success": success,
+        "phase": "run",
+        "exit_code": exit_code,
+        "stdout": stdout,
+        "stderr": stderr,
+        "timed_out": timed_out,
+        "truncated": bool(result.get("truncated"))
+        or len(result.get("output") or "") > MAX_OUTPUT_CHARS
+        or len(result.get("error") or "") > MAX_OUTPUT_CHARS,
+        "message": "Program finished." if success else "Program exited with an error.",
+        "execution_time": result.get("time"),
+        "total_time": result.get("total"),
+        "memory": result.get("memory"),
+    }
+
+
+def _failure(phase: str, message: str, http_status: int | None = None) -> dict:
+    result = {
+        "success": False,
+        "phase": phase,
+        "exit_code": None,
+        "stdout": "",
+        "stderr": message,
+        "timed_out": False,
+        "truncated": False,
+        "message": message,
+    }
+    if http_status is not None:
+        result["http_status"] = http_status
+    return result
