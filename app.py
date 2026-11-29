@@ -5,7 +5,7 @@ from compiler.runtime import run_code, available_runtimes
 from tests.test_suite import run_test_suite
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 256 * 1024  # 256 KB source limit
+app.config["MAX_CONTENT_LENGTH"] = 256 * 1024  # 256 KB source limit available
 
 
 @app.route("/")
