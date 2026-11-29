@@ -1,3 +1,35 @@
+"""PolyCompile remote runtime using OnlineCompiler's isolated execution API."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+LANGUAGES = {"python", "c", "cpp", "java", "javascript"}
+COMPILERS = {
+    "python": "python-3.14",
+    "c": "gcc-15",
+    "cpp": "g++-15",
+    "java": "openjdk-25",
+    "javascript": "nodejs-24",
+}
+API_URL = "https://api.onlinecompiler.io/api/run-code-sync/"
+TIMEOUT_SECONDS = 12
+MAX_SOURCE_BYTES = 100 * 1024  # Provider limit: 100 KB
+MAX_INPUT_BYTES = 64 * 1024
+MAX_OUTPUT_CHARS = 40_000
+
+
+def _api_key() -> str | None:
+    """Read the key from the host environment, or the local project .env file."""
+    key = os.environ.get("ONLINECOMPILER_API_KEY", "").strip()
+    if key:
+        return key
+
+    # runtime.py is in <project>/compiler/, so .env is one directory above.
+    env_file = Path(__file__).resolve().parents[1] / ".env"
     if env_file.is_file():
         for line in env_file.read_text(encoding="utf-8").splitlines():
             line = line.strip()
