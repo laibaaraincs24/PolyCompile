@@ -145,7 +145,7 @@ PolyCompiler_Final_Project/
 
 ## Cross-language translation (added)
 
-The Cross-Language Translation panel attempts translation from whichever source language is selected into all five target language modes. The current translator is deliberately conservative and supports a shared teaching subset: scalar variable declarations, simple assignments, arithmetic/boolean expressions, and basic print statements (`print`, `printf` with a value, `cout` with a single value, `System.out.println`, and `console.log`). It is not a general-purpose transpiler.
+The Cross-Language Translation panel attempts translation from whichever source language is selected into all five target language modes. The current translator is a deliberately conservative and supports a shared teaching subset: scalar variable declarations, simple assignments, arithmetic/boolean expressions, and basic print statements (`print`, `printf` with a value, `cout` with a single value, `System.out.println`, and `console.log`). It is not a general-purpose transpiler.
 
 Each target is marked **Success**, **Partial**, or **Unsupported**. Any source construct outside the shared subset is listed with its source line instead of being silently rewritten. A Partial result means some statements were translated and some were not. The generated target code is intended as a learning starting point; always inspect it before running, especially when the source uses language-specific features.
 
